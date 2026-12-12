@@ -33,64 +33,53 @@ class MilkyWay extends HTMLElement {
       c.globalAlpha=a
       c.drawImage(sprites.get(color),x-r,y-r,2*r,2*r)
     }
-    // Cache the thin disc in its own plane. The thicker populations
-    // are projected separately with their individual heights.
-    const disc=document.createElement('canvas')
-    disc.width=disc.height=1800
-    const d=disc.getContext('2d')
-    d.translate(900,900)
-    d.globalCompositeOperation='lighter'
-    const stars=[]
+    // Store all populations in the same 3D coordinates. The stellar
+    // image uses screen pixels, independent of the size of the orbit.
+    const points=[], clouds=[]
     const palette=['#87acff','#b4ceff','#ffe2c8','#ffffff','#b8a5ff']
-    for(let i=0;i<62000;i++){
+    function star(x,y,z,color,light){
+      const rgb=parseInt(color.slice(1),16)
+      points.push(x,y,z,(rgb>>16)*light,((rgb>>8)&255)*light,(rgb&255)*light)
+    }
+    for(let i=0;i<58000;i++){
       const r=random()**.74*850, t=random()*tau
       const x=r*Math.cos(t),y=r*Math.sin(t)
       const fade=Math.min(1,(850-r)/300)
-      if(i<2200) glow(d,x,y,40+random()*85,r<325?'#ffac72':'#778aff',.024*fade)
-      else if(i<5500) stars.push([x,y,normal()*32,random()*1.7+.6,palette[i%5]])
-      else {
-        d.fillStyle=palette[i%5]
-        d.globalAlpha=random()*.68*fade
-        d.fillRect(x,y,1.6,1.6)
+      const z=normal()*(i%9?16:47)
+      if(i<1100) clouds.push([x,y,z,52+random()*84,r<325?'#ffac72':'#778aff',.026*fade])
+      else star(x,y,z,palette[i%5],(.08+random()**4*1.35)*fade)
+    }
+    // Young stars cluster in thinner, irregular spiral arms.
+    for(let i=0;i<2400;i++){
+      const arm=i%4,r=150+random()*630
+      const t=arm*1.57+3.85*Math.log(r/195)+.13*Math.sin(r/55+arm)+normal()*.085
+      const x=r*Math.cos(t),y=r*Math.sin(t),z=normal()*10
+      const a=Math.min(1,(r-150)/95,(780-r)/190)*(.68+.32*Math.sin(r/30+arm*4))
+      const color=i%11===0?'#ff659e':i%3?'#669eff':'#aba2ff'
+      clouds.push([x,y,z,18+random()*74,color,a*.108])
+      for(let j=0;j<20;j++){
+        star(x+normal()*21,y+normal()*21,z+normal()*7,palette[j%5],a*(.17+random()**4*2))
       }
     }
-    // Broken logarithmic arms with stellar associations and dust lanes
-    for(let pass=0;pass<2;pass++){
-      if(pass) d.globalCompositeOperation='source-over'
-      for(let i=0;i<2600;i++){
-        const arm=i%4,r=150+random()*630
-        const t=arm*1.57+3.85*Math.log(r/195)+.13*Math.sin(r/55+arm)+normal()*.085+pass*.16
-        const x=r*Math.cos(t),y=r*Math.sin(t)
-        const a=Math.min(1,(r-150)/95,(780-r)/190)*(.68+.32*Math.sin(r/30+arm*4))
-        if(pass){
-          glow(d,x,y,10+random()*52,'#100d21',a*.36)
-          continue
-        }
-        const color=i%11===0?'#ff659e':i%3?'#669eff':'#aba2ff'
-        glow(d,x,y,18+random()*74,color,a*.135)
-        for(let j=0;j<20;j++){
-          const u=x+normal()*21,v=y+normal()*21
-          const size=.6+random()**4*2.7
-          d.globalAlpha=a*random()
-          d.fillStyle=palette[j%5]
-          d.fillRect(u,v,size,size)
-          if(j===0) glow(d,u,v,random()*15,color,a*.67)
-        }
-      }
+    for(let i=0;i<11000;i++){
+      const x=normal()*143,y=normal()*44,z=normal()*23
+      const u=x*Math.cos(.43)-y*Math.sin(.43),v=x*Math.sin(.43)+y*Math.cos(.43)
+      if(i<320) clouds.push([u,v,z,69,'#ffb16e',.034])
+      else star(u,v,z,'#ffce98',random()*.55)
     }
-    d.globalCompositeOperation='lighter'
-    d.rotate(.43)
-    d.scale(1,.48)
-    for(let i=0;i<9000;i++){
-      const x=normal()*138,y=normal()*85
-      if(i<440)glow(d,x,y,96,'#ffb16e',.032)
-      else {
-        d.globalAlpha=random()*.48
-        d.fillStyle='#ffdeae'
-        d.fillRect(x,y,2,3)
-      }
+    for(let i=0;i<3400;i++) star(normal()*89,normal()*74,normal()*51,'#ffdaa5',random()*.81)
+    const stars=new Float32Array(points)
+    points.length=0
+    // Offset dark dust slightly from the luminous arms.
+    const dust=[]
+    for(let i=0;i<1100;i++){
+      const r=164+random()*570
+      const t=(i%4)*1.57+3.85*Math.log(r/195)+.13*Math.sin(r/55+i%4)+.15+normal()*.056
+      dust.push([r*Math.cos(t),r*Math.sin(t),normal()*5,10+random()*42])
     }
-    for(let i=0;i<1700;i++) stars.push([normal()*91,normal()*74,normal()*42,random()*2,'#ffdaa5'])
+    const layer=document.createElement('canvas').getContext('2d')
+    const haze=document.createElement('canvas').getContext('2d')
+    let pixels,ratio
     let w,h,angle,tilt,zoom,last=0,drag,frame
     this.reset=()=>{angle=0;tilt=.53;zoom=1}
     this.reset()
@@ -103,28 +92,36 @@ class MilkyWay extends HTMLElement {
       on('pointermove',e=>{
         if(drag?.pointerId!==e.pointerId)return
         angle+=(e.clientX-drag.clientX)*.006
-        tilt=Math.max(.09,Math.min(Math.PI/2,tilt+(e.clientY-drag.clientY)*.006))
+        tilt+=(e.clientY-drag.clientY)*.006
         drag=e
       })
       on('wheel',e=>{e.preventDefault();this.zoomBy(Math.exp(-e.deltaY*.001))})
     }
+    let previous=''
     const resize=new ResizeObserver(()=>{
       w=this.clientWidth;h=this.clientHeight
-      const ratio=Math.min(devicePixelRatio,1.6)
+      ratio=Math.min(devicePixelRatio,1.6,Math.sqrt(3000000/(w*h)))
       for(const c of [sky,view]){
         c.canvas.width=w*ratio;c.canvas.height=h*ratio
         c.scale(ratio,ratio)
       }
+      if(!view.canvas.width||!view.canvas.height)return
+      layer.canvas.width=view.canvas.width
+      layer.canvas.height=view.canvas.height
+      pixels=layer.createImageData(layer.canvas.width,layer.canvas.height)
+      haze.canvas.width=Math.ceil(w/3)
+      haze.canvas.height=Math.ceil(h/3)
+      haze.scale(1/3,1/3)
+      previous=''
       for(let i=0;i<w*h/380;i++){
         const x=random()*w,y=random()*h,s=random()**6
         if(s>.94) glow(sky,x,y,7,'#75aaff',.4)
         sky.fillStyle=palette[i%5]
         sky.globalAlpha=.15+s*.8
-        sky.fillRect(x,y,.8+s,.8+s)
+        sky.beginPath();sky.arc(x,y,.5+s*.48,0,tau);sky.fill()
       }
     })
     resize.observe(this)
-    let previous=''
     const draw=time=>{
       frame=requestAnimationFrame(draw)
       if(!w||!h||time-last<32)return
@@ -133,37 +130,74 @@ class MilkyWay extends HTMLElement {
       const state=[angle,tilt,zoom,w,h].join()
       if(previous===state)return
       previous=state
-      const scale=Math.min(w*1.12,h*1.55)/1700*zoom
-      const c=view,cs=Math.cos(angle),sn=Math.sin(angle),k=Math.sin(tilt)
-      c.clearRect(0,0,w,h)
-      c.save()
-      c.translate(w/2,h*.48)
-      c.rotate(-.27)
-      c.scale(scale,scale)
-      c.save()
-      c.scale(1,k)
-      c.rotate(angle)
-      c.drawImage(disc,-900,-900)
-      c.restore()
-      c.globalCompositeOperation='lighter'
-      glow(c,0,0,208,'#ff9848',.52)
-      glow(c,0,0,99,'#ffe2ae',.94)
-      glow(c,0,0,42,'#fff6d8',1)
-      const depth=Math.cos(tilt)
-      for(const [x,y,z,s,color] of stars){
-        const u=x*cs-y*sn,v=(x*sn+y*cs)*k+z*depth
-        if(s>2.21)glow(c,u,v,9,color,.36)
-        c.fillStyle=color;c.globalAlpha=s*.33
-        c.fillRect(u,v,s,s)
+      // Orbit a pinhole camera. Project the same basis for the glow,
+      // stellar positions and Solar System marker, including below the disc.
+      const scale=Math.min(w*1.08,h*1.48)/1700*zoom
+      const cs=Math.cos(angle),sn=Math.sin(angle)
+      const k=Math.sin(tilt),depth=Math.cos(tilt)
+      const cr=Math.cos(.27),sr=Math.sin(.27)
+      const ax=cr*cs+sr*k*sn,ay=-cr*sn+sr*k*cs,az=sr*depth
+      const bx=-sr*cs+cr*k*sn,by=sr*sn+cr*k*cs,bz=cr*depth
+      const dx=sn*depth/3200,dy=cs*depth/3200,dz=-k/3200
+      const cx=w/2,cy=h*.48
+      // Reduce overlap as the line of sight approaches the midplane.
+      const inclination=Math.min(1,Math.abs(k)*2)
+      const exposure=(.105+.895*inclination)/Math.max(1,zoom**.55)
+      view.clearRect(0,0,w,h)
+      haze.clearRect(0,0,w,h)
+      haze.globalCompositeOperation='lighter'
+      for(const [x,y,z,r,color,a] of clouds){
+        const f=scale/(1-dx*x-dy*y-dz*z)
+        glow(haze,cx+f*(ax*x+ay*y+az*z),cy+f*(bx*x+by*y+bz*z),r*f,color,a*exposure*.55)
       }
-      c.restore()
-      const x=423*cs,y=423*sn*k
-      const px=w/2+scale*(x*.964+y*.267)
+      glow(haze,cx,cy,187*scale,'#ff9848',.28)
+      glow(haze,cx,cy,94*scale,'#ffe2ae',.63)
+      glow(haze,cx,cy,40*scale,'#fff6d8',.85)
+      haze.globalCompositeOperation='source-over'
+      for(const [x,y,z,r] of dust){
+        const distance=dx*x+dy*y+dz*z
+        const f=scale/(1-distance)
+        const opacity=.19*Math.min(1,Math.abs(k)*2+.22)*Math.min(1,Math.max(0,.72+distance*6))
+        glow(haze,cx+f*(ax*x+ay*y+az*z),cy+f*(bx*x+by*y+bz*z),r*f,'#090819',opacity)
+      }
+      view.drawImage(haze.canvas,0,0,w,h)
+
+      // Distribute each point's light over neighbouring pixels for smooth
+      // subpixel motion. Only brightness varies with distance and zoom.
+      const {width,height,data}=pixels
+      data.fill(0)
+      const gain=(.045+.61*inclination)*Math.min(1.8,scale/.65)**1.35*ratio**1.5
+      for(let i=0;i<stars.length;i+=6){
+        const x=stars[i],y=stars[i+1],z=stars[i+2]
+        const perspective=1/(1-dx*x-dy*y-dz*z)
+        const f=scale*perspective
+        const u=(cx+f*(ax*x+ay*y+az*z))*ratio
+        const v=(cy+f*(bx*x+by*y+bz*z))*ratio
+        if(u<0||v<0||u>=width-1||v>=height-1)continue
+        const ix=u|0,iy=v|0,fx=u-ix,fy=v-iy
+        const light=gain*perspective
+        for(let j=0;j<4;j++){
+          const a=light*(j&1?fx:1-fx)*(j&2?fy:1-fy)
+          const p=((iy+(j>>1))*width+ix+(j&1))*4
+          data[p]+=stars[i+3]*a
+          data[p+1]+=stars[i+4]*a
+          data[p+2]+=stars[i+5]*a
+          data[p+3]=255
+        }
+      }
+      layer.putImageData(pixels,0,0)
+      view.save()
+      view.globalCompositeOperation='lighter'
+      view.drawImage(layer.canvas,0,0,w,h)
+      view.restore()
+      const sun=423*scale/(1-dx*423)
+      const px=cx+ax*sun,py=cy+bx*sun
+      label.hidden=!this.hasAttribute('marker')||px<0||px>w||py<0||py>h
       const flip=px+178>w
       label.style.transform=flip?'translateX(-100%) scaleX(-1)':''
       label.firstElementChild.style.transform=flip?'scaleX(-1)':''
       label.style.left=px+(flip?-82:82)+'px'
-      label.style.top=h*.48+scale*(y*.964-x*.267)-50+'px'
+      label.style.top=py-50+'px'
     }
     frame=requestAnimationFrame(draw)
     this.cleanup=()=>{events.abort();resize.disconnect();cancelAnimationFrame(frame)}
