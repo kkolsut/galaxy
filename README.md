@@ -1,0 +1,21 @@
+# Milky Way
+
+Open index.html directly in a modern browser. No build, network connection or libraries are required. Drag horizontally to turn the model and vertically to tilt it.
+
+## Embed as a background
+
+Copy galaxy.js to your site and include the script once.
+
+```html
+<script src="galaxy.js" defer></script>
+<section style="position:relative; isolation:isolate; min-height:80vh">
+  <milky-way aria-hidden="true" style="z-index:-1;pointer-events:none"></milky-way>
+  <h1>Page content</h1>
+</section>
+```
+
+For a viewport background use position:fixed on the element within an isolated page wrapper. Add the boolean attributes marker for a Solar System label, interactive for drag and wheel controls, or paused to stop motion. Call reset() or zoomBy(factor) on the connected element. The demo starts paused for visitors who prefer reduced motion.
+
+## Model
+
+Inspired by [ESA’s Gaia map](https://www.esa.int/media/gaia-s-milky-way-map-poster). The bar, four imperfect spiral traces, dust and approximate Solar System position are illustrative. No individual catalogue records are loaded. The renderer caches roughly 120,000 procedural points on a plane and projects 5,000 stars at varying heights around it. The disk rotates as a unit at up to 30 frames per second.
