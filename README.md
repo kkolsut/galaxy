@@ -18,6 +18,6 @@ For a viewport background use position:fixed on the element within an isolated p
 
 ## Model
 
-Inspired by [ESA’s Gaia map](https://www.esa.int/media/gaia-s-milky-way-map-poster). The bar, four imperfect spiral traces, dust and approximate Solar System position are illustrative. No individual catalogue records are loaded. The renderer projects roughly 125,000 stars at individual depths through a perspective camera. Each star contributes light to adjacent screen pixels so zoom changes their separation without magnifying their footprints. The disk rotates as a unit at up to 30 frames per second.
+Inspired by [ESA’s Gaia map](https://www.esa.int/media/gaia-s-milky-way-map-poster). The bar, four imperfect spiral traces, dust and approximate Solar System position are illustrative. No individual catalogue records are loaded. The renderer projects roughly 120,000 stars at individual depths through a perspective camera. Each star contributes light to adjacent screen pixels so zoom changes their separation without magnifying their footprints. The disk rotates as a unit at up to 30 frames per second.
 
-The spiral arms contain 52 pink emission regions with dark dust rims. Absorption is approximated with a translucent layer over the projected light. The 18 globular clusters use spherical distributions with dense cores and sparse outer stars. Their sizes and colors are exaggerated for visibility. Drag vertically until the disk is edge-on to see the clusters most clearly.
+The spiral arms contain 52 mostly cool-toned emission regions with dark dust rims. Absorption is approximated with a translucent layer over the projected light.

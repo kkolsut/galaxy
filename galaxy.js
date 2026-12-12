@@ -56,7 +56,7 @@ class MilkyWay extends HTMLElement {
       const t=armAngle(arm,r)+normal()*.085
       const x=r*Math.cos(t),y=r*Math.sin(t),z=normal()*10
       const a=Math.min(1,(r-150)/95,(780-r)/190)*(.68+.32*Math.sin(r/30+arm*4))
-      const color=i%11===0?'#ff659e':i%3?'#669eff':'#aba2ff'
+      const color=i%11===0?'#82bfef':i%3?'#669eff':'#aba2ff'
       clouds.push([x,y,z,18+random()*74,color,a*.108])
       for(let j=0;j<20;j++){
         star(x+normal()*21,y+normal()*21,z+normal()*7,palette[j%5],a*(.17+random()**4*2))
@@ -83,35 +83,19 @@ class MilkyWay extends HTMLElement {
       const x=r*Math.cos(t),y=r*Math.sin(t),z=normal()*13
       const size=.5+random()**2*1.1
       const tx=Math.cos(t+1.32),ty=Math.sin(t+1.32)
-      clouds.push([x,y,z,65*size,'#685aff',.38])
+      const gas=i%9===0?'#d85c47':i%3===0?'#8a81db':i%2?'#579de3':'#57b3bf'
+      clouds.push([x,y,z,65*size,'#607ad5',.24])
       for(let j=0;j<12;j++){
         const along=normal()*16*size
         const across=(normal()*6+4*Math.sin(along/8))*size
         const u=x+tx*along-ty*across,v=y+ty*along+tx*across
         const height=z+normal()*4
-        clouds.push([u,v,height,(10+random()*18)*size,j%3?'#ff235e':'#ff699f',.43])
+        clouds.push([u,v,height,(10+random()*18)*size,gas,j%3 ? .19 : .32])
         dust.push([u-ty*14*size,v+tx*14*size,height,8*size+random()*9,.27])
         star(u,v,height,'#ceeaff',1.8)
       }
     }
 
-    // Sample spherical globular clusters with a dense core and sparse halo
-    // using the inverse cumulative mass of a truncated Plummer sphere.
-    const haloStart=points.length
-    const clusters=[]
-    for(let i=0;i<18;i++){
-      const t=i*2.4,r=170+random()*490
-      const x=r*Math.cos(t),y=r*Math.sin(t)
-      const z=(i%2?1:-1)*(110+random()*315)
-      const radius=4+random()*6
-      clusters.push([x,y,z,radius])
-      for(let j=0;j<radius*42;j++){
-        const d=radius/Math.sqrt((random()*.97)**(-2/3)-1)
-        const h=2*random()-1,az=random()*tau,flat=d*Math.sqrt(1-h*h)
-        const color=j%8===0?'#adcfff':j%3?'#ffe1ae':'#fff7e6'
-        star(x+flat*Math.cos(az),y+flat*Math.sin(az),z+d*h,color,.22+random()**3*1.6)
-      }
-    }
     const stars=new Float32Array(points)
     points.length=0
     const layer=document.createElement('canvas').getContext('2d')
@@ -197,8 +181,6 @@ class MilkyWay extends HTMLElement {
       const {width,height,data}=pixels
       data.fill(0)
       const gain=(.045+.61*inclination)*Math.min(1.8,scale/.65)**1.35*ratio**1.5
-      // Halo stars do not crowd together when the disk turns edge-on.
-      const haloGain=.65*Math.min(1.7,scale/.65)**1.35*ratio**1.5
       for(let i=0;i<stars.length;i+=6){
         const x=stars[i],y=stars[i+1],z=stars[i+2]
         const perspective=1/(1-dx*x-dy*y-dz*z)
@@ -207,7 +189,7 @@ class MilkyWay extends HTMLElement {
         const v=(cy+f*(bx*x+by*y+bz*z))*ratio
         if(u<0||v<0||u>=width-1||v>=height-1)continue
         const ix=u|0,iy=v|0,fx=u-ix,fy=v-iy
-        const light=(i<haloStart?gain:haloGain)*perspective
+        const light=gain*perspective
         for(let j=0;j<4;j++){
           const a=light*(j&1?fx:1-fx)*(j&2?fy:1-fy)
           const p=((iy+(j>>1))*width+ix+(j&1))*4
@@ -221,12 +203,6 @@ class MilkyWay extends HTMLElement {
       view.save()
       view.globalCompositeOperation='lighter'
       view.drawImage(layer.canvas,0,0,w,h)
-      for(const [x,y,z,r] of clusters){
-        const f=scale/(1-dx*x-dy*y-dz*z)
-        const u=cx+f*(ax*x+ay*y+az*z),v=cy+f*(bx*x+by*y+bz*z)
-        glow(view,u,v,r*f*4,'#ffb466',.25)
-        glow(view,u,v,r*f*1.5,'#fff3cd',.51)
-      }
       view.restore()
 
       // Reuse the low-resolution buffer for extinction so dust also
