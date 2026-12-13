@@ -1,6 +1,6 @@
 # Milky Way
 
-Open index.html directly in a modern browser. No build, network connection or libraries are required. Drag horizontally to turn the model and vertically to tilt it.
+Open index.html directly in a modern browser. No build, network connection or libraries are required. Drag horizontally to turn the model and vertically to orbit freely through the disk plane and around the underside.
 
 ## Embed as a background
 
@@ -18,4 +18,6 @@ For a viewport background use position:fixed on the element within an isolated p
 
 ## Model
 
-Inspired by [ESA’s Gaia map](https://www.esa.int/media/gaia-s-milky-way-map-poster). The bar, four imperfect spiral traces, dust and approximate Solar System position are illustrative. No individual catalogue records are loaded. The renderer caches roughly 120,000 procedural points on a plane and projects 5,000 stars at varying heights around it. The disk rotates as a unit at up to 30 frames per second.
+Inspired by [ESA’s Gaia map](https://www.esa.int/media/gaia-s-milky-way-map-poster). The bar, four imperfect spiral traces, dust and approximate Solar System position are illustrative. No individual catalogue records are loaded. The renderer projects roughly 120,000 stars at individual depths through a perspective camera. Each star contributes light to adjacent screen pixels so zoom changes their separation without magnifying their footprints. The disk rotates as a unit at up to 30 frames per second.
+
+The spiral arms contain 52 mostly cool-toned emission regions with dark dust rims. Absorption is approximated with a translucent layer over the projected light.
