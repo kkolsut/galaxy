@@ -18,7 +18,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .site-header, .site-footer { border-block: 1px solid var(--line); background: var(--bg); }
 .header-inner { min-height: 71px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 750; letter-spacing: .19em; font-size: 13px; text-decoration: none; }
-.brand-icon { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid #554b76; border-radius: 50%; color: var(--accent); font-size: 19px; line-height: 1; letter-spacing: 0; }
+.brand-icon { flex: none; }
 .site-header nav { display: flex; align-items: center; gap: 29px; }
 .site-header nav a, .site-footer a:not(.brand) { color: var(--muted); font-size: 14px; text-decoration: none; }
 .site-header nav a:hover, .site-footer a:hover { color: var(--text); }
@@ -93,7 +93,6 @@ h2 { font-size: clamp(43px, 5vw, 64px); line-height: 1.01; margin-top: 12px; }
   .site-header nav { gap: 9px; }
   .site-header nav a { font-size: 12px; }
   .brand { gap: 6px; font-size: 11px; }
-  .brand-icon { width: 25px; height: 25px; font-size: 15px; }
   .source { padding: 6px; white-space: nowrap; }
   .source span { margin: 0; }
   .hero-inner { min-height: 530px; align-items: flex-end; padding-block: 170px 59px; }
