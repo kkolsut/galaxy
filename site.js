@@ -2,7 +2,7 @@ const ambientGalaxy = document.querySelector('[data-ambient]')
 const motionButton = document.querySelector('[data-motion]')
 
 if (ambientGalaxy && motionButton) {
-  ambientGalaxy.zoomBy(.86)
+  ambientGalaxy.zoomBy(.90)
   const preference = matchMedia('(prefers-reduced-motion: reduce)')
   const setPaused = paused => {
     ambientGalaxy.toggleAttribute('paused', paused)
