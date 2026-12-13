@@ -157,9 +157,11 @@ class MilkyWay extends HTMLElement {
       const cs=Math.cos(angle),sn=Math.sin(angle)
       const k=Math.sin(tilt),depth=Math.cos(tilt)
       const cr=Math.cos(.27),sr=Math.sin(.27)
-      const ax=cr*cs+sr*k*sn,ay=-cr*sn+sr*k*cs,az=sr*depth
-      const bx=-sr*cs+cr*k*sn,by=sr*sn+cr*k*cs,bz=cr*depth
-      const dx=sn*depth/3200,dy=cs*depth/3200,dz=-k/3200
+      // Mirror the model across its x axis (negated y terms) so the arms
+      // trail behind the clockwise rotation, as in a real spiral galaxy.
+      const ax=cr*cs+sr*k*sn,ay=cr*sn-sr*k*cs,az=sr*depth
+      const bx=-sr*cs+cr*k*sn,by=-sr*sn-cr*k*cs,bz=cr*depth
+      const dx=sn*depth/3200,dy=-cs*depth/3200,dz=-k/3200
       const cx=w/2,cy=h*.48
       // Reduce overlap as the line of sight approaches the midplane.
       const inclination=Math.min(1,Math.abs(k)*2)
