@@ -1,69 +1,73 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Milky Way · Galactic Atlas</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#f6f7ff;background:#040611;font:14px Arial,sans-serif;--pad:clamp(22px,4vw,82px)}
-header,footer{position:absolute;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-header{top:5%}footer{bottom:6%;align-items:end}
-strong,small{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:3px;text-transform:uppercase}
-small{font-size:11px;color:#99e6ee;letter-spacing:2.6px}
-small:before{content:"";width:32px;height:1px;background:currentColor}
-h1{font:normal clamp(58px,7vw,128px)/1 Georgia,serif;letter-spacing:-.05em;margin:15px 0}
-p{margin:0;color:#abb3ca;line-height:1.6}
-nav,button,dialog{pointer-events:auto;color:inherit;background:#101526cc;border:1px solid #ffffff29;border-radius:32px;display:flex;align-items:center;backdrop-filter:blur(16px)}
-button{cursor:pointer;justify-content:center;gap:9px;height:44px;padding:0 18px;font:inherit}
-button:hover{background:#283250}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-strong svg{width:40px;height:40px;color:#a6f2fa}
-nav{padding:6px;gap:3px}
-nav button{background:none;border:none;width:44px;padding:0}
-#pause{background:#abecf5;color:#071122}
-#pause:hover{background:white}
-i{height:20px;width:1px;background:#ffffff30;margin:0 6px}
-dialog{display:revert;background:#101526;max-width:min(420px,90vw);padding:30px}
-dialog::backdrop{background:#01041399}dialog button{margin-top:20px}a{color:#abecf5}
-@media(max-width:680px){
-footer{flex-direction:column;align-items:start;gap:24px;bottom:4%}
-strong{font-size:10px;letter-spacing:2px;gap:7px}
-header button{padding:0 12px;font-size:12px}
-nav{align-self:center}
-milky-way{bottom:18%}
-}
-@media(max-height:520px){footer{flex-direction:row;align-items:end}h1{font-size:38px}footer p,small{display:none}milky-way{bottom:0}}
-</style>
-<milky-way interactive marker></milky-way>
-<header>
-<strong><svg viewBox="-20 -20 40 40"><g transform="rotate(-35)"><ellipse rx="19" ry="9"/><ellipse rx="14" ry="6"/><ellipse rx="8" ry="3"/><circle r="2" fill="currentColor"/></g></svg>Galactic Atlas</strong>
-<button onclick="document.querySelector('dialog').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>Model info</button>
-</header>
-<footer>
-<section><small>Barred spiral galaxy</small><h1>Milky Way</h1><p>Drag to rotate &nbsp; · &nbsp; Scroll to zoom</p></section>
-<nav aria-label="View controls">
-<button id="pause" aria-label="Pause rotation"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12M16 6v12"/></svg></button>
-<i></i>
-<button aria-label="Zoom out" onclick="galaxy.zoomBy(.8)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-<button aria-label="Zoom in" onclick="galaxy.zoomBy(1.25)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-<i></i>
-<button aria-label="Reset view" onclick="galaxy.reset()"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-</nav>
-</footer>
-<dialog>
-<h2>About this model</h2>
-<p>The angled bar and several patchy spiral arms follow <a href="https://www.esa.int/media/gaia-s-milky-way-map-poster" target="_blank" rel="noopener">ESA’s 2025 Gaia illustration</a>. The warm center represents the stellar bulge. Faint emission nebulae trace the arms. Dark absorption nebulae dim the starlight.<br><br>Stars and nebulae are procedurally generated. The Solar System location is approximate. Rotation turns the whole model for viewing and does not simulate stellar orbits.</p>
-<button onclick="this.closest('dialog').close()">Close</button>
-</dialog>
-<script src="galaxy.js"></script>
-<script>
-const galaxy=document.querySelector('milky-way')
-const toggle=document.querySelector('#pause')
-toggle.onclick=()=>{
-  const paused=galaxy.toggleAttribute('paused')
-  toggle.setAttribute('aria-label',paused?'Resume rotation':'Pause rotation')
-  toggle.querySelector('path').setAttribute('d',paused?'M8 6L18 12L8 18Z':'M8 6v12M16 6v12')
-}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)toggle.click()
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a procedural Milky Way and embed it on your own website.">
+  <meta name="theme-color" content="#090a15">
+  <title>Galaxy — A procedural Milky Way</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="galaxy.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><img class="brand-icon" src="orion-belt.svg" width="28" height="16" alt=""> GALAXY</a>
+      <nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#install">Installation</a><a class="source" href="https://github.com/kkolsut/galaxy">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-scene" aria-hidden="true"><milky-way paused></milky-way></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span> A procedural Milky Way</p>
+          <h1 id="title">The galaxy<br>in your <em>browser.</em></h1>
+          <p class="hero-deck">Explore a spiral of over 100,000 stars, or bring the Milky Way to your own site with a single HTML element.</p>
+          <div class="actions">
+            <a class="button primary" href="standalone.html">Launch standalone <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#install">Get the code <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-caption"><span aria-hidden="true">✧</span> MILKY WAY <span class="caption-divider"></span> BARRED SPIRAL</div>
+      </div>
+    </section>
+    <section id="demos" class="shell content-section">
+      <p class="eyebrow"><span class="signal"></span> Live demos</p>
+      <h2>Two ways to explore.</h2>
+      <div class="demo-grid">
+        <a class="demo-card" href="standalone.html">
+          <div class="preview viewer-preview" aria-hidden="true"><span class="preview-ui">✦ &nbsp; GALACTIC ATLAS</span><span class="preview-viewer-title">Milky Way</span></div>
+          <div class="card-body"><div><h3>Standalone viewer</h3><p>Drag to orbit, zoom in, and locate the Solar System.</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="demo-card" href="background.html">
+          <div class="preview background-preview" aria-hidden="true"><span class="preview-ui">✦ &nbsp; GALAXY</span><span class="preview-background-title">Under the same sky.</span></div>
+          <div class="card-body"><div><h3>Background embed</h3><p>See how the galaxy sits behind a page’s content.</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </div>
+    </section>
+    <section id="install" class="shell content-section install">
+      <div>
+        <p class="eyebrow"><span class="signal"></span> Installation</p>
+        <h2>Put the Milky Way<br>on your site.</h2>
+        <p>Copy <a href="galaxy.js" download>galaxy.js</a> into your project, load it once, and place the element inside a positioned container. No build step or dependencies required.</p>
+        <p>Add <code>interactive</code> for drag and zoom, <code>marker</code> for the Solar System label, or <code>paused</code> for a still view. <a href="README.md">Read the setup and publishing guide ↗</a></p>
+      </div>
+      <div class="code-panel">
+        <div class="code-header"><span>index.html</span><button type="button" class="copy" hidden>Copy code</button></div>
+        <pre><code id="embed-code">&lt;script src="galaxy.js" defer&gt;&lt;/script&gt;
+&lt;section style="position:relative; isolation:isolate;
+                min-height:80vh"&gt;
+  &lt;milky-way aria-hidden="true"
+    style="z-index:-1; pointer-events:none"&gt;
+  &lt;/milky-way&gt;
+  &lt;h1&gt;Your page content&lt;/h1&gt;
+&lt;/section&gt;</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell header-inner"><a class="brand" href="./"><img class="brand-icon" src="orion-belt.svg" width="28" height="16" alt=""> GALAXY</a><a href="https://github.com/kkolsut/galaxy">GitHub ↗</a></div></footer>
+</body>
 </html>

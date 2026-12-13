@@ -3,7 +3,7 @@ class MilkyWay extends HTMLElement {
     const root = this.shadowRoot || this.attachShadow({mode:'open'})
     root.innerHTML = `<style>
       :host{display:block;position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse,#10162c,#040611 70%,#02040b)}
-      canvas{position:absolute;width:100%;height:100%}
+      canvas{position:absolute;inset:0;width:100%;height:100%}
       :host([interactive]){touch-action:none;cursor:grab}
       :host([interactive]:active){cursor:grabbing}
       div{position:absolute;color:white;font:13px system-ui;white-space:nowrap;pointer-events:none;text-shadow:0 1px 5px black}

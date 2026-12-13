@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A live example of using the Milky Way web component as a website background.">
+  <title>Background demo — Galaxy</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="galaxy.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body class="background-page">
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./"><img class="brand-icon" src="orion-belt.svg" width="28" height="16" alt=""> GALAXY</a>
+      <nav aria-label="Demo navigation"><a href="standalone.html">Standalone viewer ↗</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-scene" aria-hidden="true"><milky-way data-ambient paused></milky-way></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="signal"></span> Background demo</p>
+          <h1 id="title">Under the <em>same sky.</em></h1>
+          <p class="hero-deck">A live Milky Way behind an ordinary webpage. Scroll, select text, and follow links while the stars turn behind the content.</p>
+          <div class="actions">
+            <a class="button primary" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+            <button type="button" class="button" data-motion hidden>Pause rotation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="shell content-section" id="how-it-works">
+      <p class="eyebrow"><span class="signal"></span> Embedding</p>
+      <h2>One element behind the page.</h2>
+      <p>The galaxy fills a positioned section. A translucent overlay keeps the foreground readable, and the canvas ignores pointer events so the links behave normally.</p>
+      <div class="actions"><a class="button primary" href="index.html#install">View the embed code ↗</a><a class="button" href="index.html#demos">Back to demos</a></div>
+    </section>
+  </main>
+</body>
+</html>
