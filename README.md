@@ -17,6 +17,8 @@ Open `http://localhost:8000`.
 
 For a presentation, start with the standalone viewer and drag vertically to show the disk edge-on and from below. Reset the camera, zoom toward the bar, then open the background example to show how the same component fits into a regular page.
 
+The showcase also links to [Black Hole Lens](https://github.com/kkolsut/blackhole-effect#readme), a separate WebGL2 demo that lenses the Hubble Ultra Deep Field. Its README explains how to run it with a local HTTP server.
+
 ## Install
 
 Copy [galaxy.js](galaxy.js) into your project and load it once. Give the component a positioned parent with a height or min-height. It fills that parent by default.
