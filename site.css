@@ -69,15 +69,16 @@ h2 { font-size: clamp(43px, 5vw, 64px); line-height: 1.01; margin-top: 12px; }
 .code-panel pre { margin: 0; padding: 20px; overflow: auto; color: #ddd4fa; font: 13px/1.7 ui-monospace, monospace; }
 .code-header { display: flex; justify-content: space-between; align-items: center; min-height: 51px; padding-inline: 20px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .copy { color: var(--text); background: #212139; border: 1px solid #393852; border-radius: 5px; padding: 5px 9px; cursor: pointer; }
-.background-page .hero { --scene-height: clamp(270px, 41vw, 460px); text-align: center; }
+.background-page .hero { min-height: 76vh; display: grid; align-items: center; text-align: center; }
 .background-page .hero-scene,
-.background-page .hero-shade { inset: 0 0 auto; height: var(--scene-height); pointer-events: none; }
-.background-page .hero-shade { background: linear-gradient(0deg, #070815, transparent 26%); }
-.background-page .hero-inner { display: block; min-height: auto; padding-block: calc(var(--scene-height) - 36px) 58px; }
-.background-page .hero-copy { margin-inline: auto; }
+.background-page .hero-shade { inset: 0; pointer-events: none; }
+.background-page .hero-shade { background: radial-gradient(ellipse at center, #07081578, #07081529 54%, #070815 100%); }
+.background-page .hero-inner { display: block; min-height: auto; padding-block: 72px; }
+.background-page .hero-copy { margin-inline: auto; text-shadow: 0 2px 12px #070815, 0 0 24px #070815; }
 .background-page h1 { font-size: clamp(50px, 7vw, 90px); }
 .background-page .eyebrow, .background-page .actions { justify-content: center; }
-.background-page .hero-deck { margin-inline: auto; }
+.background-page .hero-deck { margin-inline: auto; color: #e2dff0; }
+.background-page .button { text-shadow: none; }
 .background-page .content-section { max-width: 730px; }
 .background-page .content-section > p:not(.eyebrow) { color: var(--muted); margin-top: 19px; line-height: 1.65; }
 @media (max-width: 800px) {
