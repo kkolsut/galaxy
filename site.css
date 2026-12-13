@@ -62,6 +62,27 @@ h2 { font-size: clamp(43px, 5vw, 64px); line-height: 1.01; margin-top: 12px; }
 .card-body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 19px; }
 .card-body h3 { font-size: 17px; }
 .card-body p { font-size: 14px; color: var(--muted); margin-top: 5px; }
+.companion-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 19px; }
+.lens-preview {
+  display: grid;
+  place-items: center;
+  height: clamp(150px, 16vw, 190px);
+  overflow: hidden;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+  background: radial-gradient(ellipse at center, #432338, #151021 52%, #080916 88%);
+}
+.lens-preview::before {
+  content: "";
+  width: 105px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #080610;
+  border: 2px solid #ffc8a7;
+  box-shadow: 0 0 8px #fff3da, 0 0 22px 4px #f18469, 0 0 44px 12px #a8517755, inset 0 0 10px #d06459;
+}
+.companion-card .eyebrow { color: var(--accent); margin: 0 0 8px; font-size: 10px; }
+.companion-link { display: inline-block; margin-top: 12px; color: var(--accent); font-size: 13px; }
 .card-arrow { color: var(--accent); font-size: 20px; }
 .install { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center; }
 .install p:not(.eyebrow) { max-width: 415px; }
@@ -103,6 +124,8 @@ h2 { font-size: clamp(43px, 5vw, 64px); line-height: 1.01; margin-top: 12px; }
   .hero-deck { font-size: 15px; }
   .content-section { padding-block: 44px; }
   .demo-grid { grid-template-columns: 1fr; }
+  .companion-card { grid-template-columns: 1fr; }
+  .lens-preview { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 
 [hidden] { display: none !important; }
