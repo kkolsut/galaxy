@@ -45,6 +45,7 @@ h1 em { color: var(--accent); font-weight: inherit; }
 .primary:hover { background: #eee8ff; }
 .hero-caption { display: flex; gap: 10px; align-items: center; position: absolute; right: 0; bottom: 25px; color: var(--muted); }
 .hero-caption span:first-child { color: var(--accent); font-size: 17px; }
+.hero-caption .button { font-size: 12px; padding: 6px 10px; cursor: pointer; }
 .caption-divider { width: 17px; height: 1px; background: #55536d; }
 .content-section { padding-block: 65px; scroll-margin-top: 16px; }
 h2 { font-size: clamp(43px, 5vw, 64px); line-height: 1.01; margin-top: 12px; }
@@ -120,7 +121,9 @@ h2 { font-size: clamp(43px, 5vw, 64px); line-height: 1.01; margin-top: 12px; }
   .hero-inner { min-height: 530px; align-items: flex-end; padding-block: 170px 59px; }
   .hero-scene { inset: 0 -7% 43%; }
   .hero-shade { background: linear-gradient(0deg,#070815 38%,#07081591 65%,transparent 87%); }
-  .hero-caption { bottom: 13px; font-size: 9px; }
+  .hero-caption { bottom: 13px; font-size: 9px; gap: 5px; letter-spacing: .05em; }
+  .hero-caption .button { padding-inline: 6px; white-space: nowrap; }
+  .caption-divider { width: 9px; }
   h1 { font-size: clamp(50px, 11vw, 65px); }
   .hero-deck { font-size: 15px; }
   .content-section { padding-block: 44px; }

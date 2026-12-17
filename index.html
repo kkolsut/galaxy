@@ -19,7 +19,7 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
-      <div class="hero-scene" aria-hidden="true"><milky-way paused></milky-way></div>
+      <div class="hero-scene" aria-hidden="true"><milky-way data-ambient paused></milky-way></div>
       <div class="hero-shade"></div>
       <div class="shell hero-inner">
         <div class="hero-copy">
@@ -31,7 +31,10 @@
             <a class="button" href="#install">Get the code <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="hero-caption"><span aria-hidden="true">✧</span> MILKY WAY <span class="caption-divider"></span> BARRED SPIRAL</div>
+        <div class="hero-caption">
+          <span aria-hidden="true">✧</span> MILKY WAY <span class="caption-divider"></span> BARRED SPIRAL
+          <button type="button" class="button" data-motion hidden>Pause rotation</button>
+        </div>
       </div>
     </section>
     <section id="demos" class="shell content-section">
